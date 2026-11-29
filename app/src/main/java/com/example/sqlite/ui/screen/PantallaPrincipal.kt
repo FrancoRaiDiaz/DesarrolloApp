@@ -29,7 +29,8 @@ fun PantallaPrincipal(
     viewModel: TrasladoViewModel,
     onNuevoTraslado: () -> Unit,
     onVerEnCurso: (TrasladoEntity) -> Unit,
-    onFinalizarTraslado: (TrasladoEntity) -> Unit
+    onFinalizarTraslado: (TrasladoEntity) -> Unit,
+    onVerAvisos: () -> Unit = {}
 ) {
     val listaTraslados by viewModel.listaTraslados.collectAsState()
 
@@ -80,10 +81,11 @@ fun PantallaPrincipal(
                     modifier = Modifier
                         .clip(RoundedCornerShape(11.dp))
                         .background(Green100)
+                        .clickable { onVerAvisos() }
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = "● En Línea",
+                        text = "● En Línea (API)",
                         color = SyncGreen,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
@@ -381,6 +383,14 @@ fun PantallaPrincipal(
                 ) {
                     Text(text = "🔧", fontSize = 18.sp)
                     Text(text = "Vehículo", color = Slate600, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                }
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    modifier = Modifier.clickable { onVerAvisos() }
+                ) {
+                    Text(text = "📢", fontSize = 18.sp)
+                    Text(text = "Avisos API", color = Slate600, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                 }
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,

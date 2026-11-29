@@ -9,11 +9,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.sqlite.data.local.base_datos.BaseDatosApp
+import com.example.sqlite.ui.screen.PantallaAvisosApi
 import com.example.sqlite.ui.screen.PantallaFinalizarTraslado
 import com.example.sqlite.ui.screen.PantallaInicioTraslado
 import com.example.sqlite.ui.screen.PantallaPrincipal
 import com.example.sqlite.ui.screen.PantallaTrasladoEnCurso
+import com.example.sqlite.ui.viewmodel.PostViewModel
 import com.example.sqlite.ui.viewmodel.TrasladoViewModel
 import com.example.sqlite.ui.viewmodel.TrasladoViewModelFactory
 import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
@@ -50,7 +53,8 @@ class MainActivity : ComponentActivity() {
                         onFinalizarTraslado = { traslado ->
                             trasladoSeleccionado = traslado
                             pantallaActual = "finalizar"
-                        }
+                        },
+                        onVerAvisos = { pantallaActual = "avisos" }
                     )
                 }
                 "iniciar" -> {
@@ -76,6 +80,13 @@ class MainActivity : ComponentActivity() {
                             onVolver = { pantallaActual = "principal" }
                         )
                     }
+                }
+                "avisos" -> {
+                    val postViewModel: PostViewModel = viewModel()
+                    PantallaAvisosApi(
+                        viewModel = postViewModel,
+                        onVolver = { pantallaActual = "principal" }
+                    )
                 }
             }
         }
