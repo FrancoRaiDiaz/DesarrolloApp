@@ -2,7 +2,7 @@ package com.example.sqlite.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.teqmed.teqruta.datos.repositorio.RepositorioTrasladoImpl
+import com.example.sqlite.data.repositorio.RepositorioTrasladoImpl
 
 class TrasladoViewModelFactory(
     private val repositorio: RepositorioTrasladoImpl

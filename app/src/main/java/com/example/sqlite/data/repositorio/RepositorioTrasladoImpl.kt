@@ -1,9 +1,9 @@
-package com.teqmed.teqruta.datos.repositorio
+package com.example.sqlite.data.repositorio
 
 import com.example.sqlite.data.local.dao.PeajeDao
 import com.example.sqlite.data.local.entity.PeajeEntity
-import com.teqmed.teqruta.datos.local.dao.TrasladoDao
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
+import com.example.sqlite.data.local.dao.TrasladoDao
+import com.example.sqlite.data.local.entity.TrasladoEntity
 
 
 class RepositorioTrasladoImpl(

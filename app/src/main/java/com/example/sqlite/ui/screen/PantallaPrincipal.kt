@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.sqlite.ui.theme.*
 import com.example.sqlite.ui.viewmodel.TrasladoViewModel
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
+import com.example.sqlite.data.local.entity.TrasladoEntity
 
 @Composable
 fun PantallaPrincipal(
@@ -85,7 +85,7 @@ fun PantallaPrincipal(
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = "● En Línea (API)",
+                        text = "● Avisos (API)",
                         color = SyncGreen,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold

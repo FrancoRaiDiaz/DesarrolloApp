@@ -19,6 +19,10 @@ class PostViewModel(
     private val _errorMensaje = MutableStateFlow<String?>(null)
     val errorMensaje: StateFlow<String?> = _errorMensaje.asStateFlow()
 
+    // null = sin envío reciente, true = enviado, false = falló
+    private val _envioExitoso = MutableStateFlow<Boolean?>(null)
+    val envioExitoso: StateFlow<Boolean?> = _envioExitoso.asStateFlow()
+
     fun fetchPosts() {
         viewModelScope.launch {
             try {
@@ -28,5 +32,25 @@ class PostViewModel(
                 _errorMensaje.value = "Error al conectar con la API: ${e.localizedMessage}"
             }
         }
+    }
+
+    // POST: crea un aviso en la API y lo agrega arriba de la lista
+    fun enviarPost(post: Post) {
+        viewModelScope.launch {
+            try {
+                _errorMensaje.value = null
+                _envioExitoso.value = null
+                val creado = repository.crearPost(post)
+                _postList.value = listOf(creado) + _postList.value
+                _envioExitoso.value = true
+            } catch (e: Exception) {
+                _errorMensaje.value = "No se pudo enviar el aviso: ${e.localizedMessage}"
+                _envioExitoso.value = false
+            }
+        }
+    }
+
+    fun limpiarEstadoEnvio() {
+        _envioExitoso.value = null
     }
 }

@@ -18,9 +18,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.sqlite.domain.ValidadorTraslado
 import com.example.sqlite.ui.theme.*
 import com.example.sqlite.ui.viewmodel.TrasladoViewModel
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
+import com.example.sqlite.data.local.entity.TrasladoEntity
 
 @Composable
 fun PantallaFinalizarTraslado(
@@ -188,7 +189,7 @@ fun PantallaFinalizarTraslado(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(text = "Peaje agregado: $${monto.toInt()}", color = Slate900, fontSize = 13.sp)
+                            Text(text = "Peaje agregado: $${formatearMonto(monto)}", color = Slate900, fontSize = 13.sp)
                             TextButton(onClick = {
                                 listaPeajes = listaPeajes.filterIndexed { i, _ -> i != index }
                             }) {
@@ -197,6 +198,15 @@ fun PantallaFinalizarTraslado(
                         }
                     }
                 }
+            }
+
+            if (listaPeajes.isNotEmpty()) {
+                Text(
+                    text = "Total peajes: $${formatearMonto(ValidadorTraslado.calcularTotalPeajes(listaPeajes))}",
+                    color = Slate900,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
 
             // Observations input
@@ -233,8 +243,13 @@ fun PantallaFinalizarTraslado(
                 onClick = {
                     val kF = kmFin.toDoubleOrNull()
                     if (kF != null) {
-                        if (kF >= traslado.kmInicio) {
-                            viewModel.finalizarTraslado(traslado, kF, listaPeajes)
+                        if (ValidadorTraslado.esKilometrajeValido(traslado.kmInicio, kF)) {
+                            viewModel.finalizarTraslado(
+                                traslado = traslado,
+                                kmFin = kF,
+                                listaPeajes = listaPeajes,
+                                observaciones = observaciones.ifBlank { null }
+                            )
                             onVolver()
                         } else {
                             mensajeError = "El Km Final no puede ser menor al Km Inicial"
@@ -322,3 +337,6 @@ fun PantallaFinalizarTraslado(
         }
     }
 }
+
+private fun formatearMonto(monto: Double): String =
+    if (monto % 1.0 == 0.0) monto.toLong().toString() else "%.2f".format(monto)

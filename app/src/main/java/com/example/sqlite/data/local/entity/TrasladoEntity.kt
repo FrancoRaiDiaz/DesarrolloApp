@@ -1,4 +1,4 @@
-package com.teqmed.teqruta.datos.local.entidad
+package com.example.sqlite.data.local.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
@@ -31,5 +31,8 @@ data class TrasladoEntity(
     val timestampInicio: String,
 
     @ColumnInfo(name = "timestamp_fin")
-    val timestampFin: String? = null
+    val timestampFin: String? = null,
+
+    @ColumnInfo(name = "observaciones")
+    val observaciones: String? = null
 )

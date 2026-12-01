@@ -4,7 +4,7 @@ import androidx.room.PrimaryKey
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
+import com.example.sqlite.data.local.entity.TrasladoEntity
 
 @Entity(
     tableName = "peajes",

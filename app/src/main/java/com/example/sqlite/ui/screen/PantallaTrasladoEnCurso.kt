@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.sqlite.ui.theme.*
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
+import com.example.sqlite.data.local.entity.TrasladoEntity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

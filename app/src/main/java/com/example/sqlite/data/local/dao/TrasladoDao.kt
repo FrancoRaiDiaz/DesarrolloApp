@@ -1,4 +1,4 @@
-package com.teqmed.teqruta.datos.local.dao
+package com.example.sqlite.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
@@ -6,7 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
+import com.example.sqlite.data.local.entity.TrasladoEntity
 
 @Dao
 interface TrasladoDao {

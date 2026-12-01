@@ -8,12 +8,12 @@ import com.example.sqlite.data.local.dao.PeajeDao
 
 import com.example.sqlite.data.local.entity.PeajeEntity
 
-import com.teqmed.teqruta.datos.local.dao.TrasladoDao
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
+import com.example.sqlite.data.local.dao.TrasladoDao
+import com.example.sqlite.data.local.entity.TrasladoEntity
 
 @Database(
     entities = [TrasladoEntity::class, PeajeEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class BaseDatosApp : RoomDatabase() {
@@ -31,7 +31,10 @@ abstract class BaseDatosApp : RoomDatabase() {
                     context.applicationContext,
                     BaseDatosApp::class.java,
                     "teqruta_db"
-                ).build()
+                )
+                    // Al subir de versión se recrea la BD (borra datos de prueba)
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCIA = instancia
                 instancia
             }

@@ -5,6 +5,7 @@ import com.example.sqlite.data.remote.ApiService
 import com.example.sqlite.data.repositorio.PostRepository
 import com.example.sqlite.domain.ValidadorTraslado
 import com.example.sqlite.ui.viewmodel.PostViewModel
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
@@ -105,6 +106,50 @@ class TeqRutaUnitTests : StringSpec({
         ValidadorTraslado.esKilometrajeValido(kmInicio = 1500.0, kmFinal = 1400.0) shouldBe false
         ValidadorTraslado.esKilometrajeValido(kmInicio = 1500.0, kmFinal = 1545.0) shouldBe true
         ValidadorTraslado.calcularDistancia(kmInicio = 1500.0, kmFinal = 1545.0) shouldBe 45.0
-        ValidadorTraslado.calcularTotalPeajes(listOf(2500, 1800, -100)) shouldBe 4300
+        ValidadorTraslado.calcularTotalPeajes(listOf(2500.0, 1800.0, -100.0)) shouldBe 4300.0
+    }
+
+    // PRUEBA 6: calcularDistancia rechaza un odómetro final menor al inicial
+    "6. ValidadorTraslado calcularDistancia() debe lanzar excepción si el Km Final es menor" {
+        shouldThrow<IllegalArgumentException> {
+            ValidadorTraslado.calcularDistancia(kmInicio = 1500.0, kmFinal = 1400.0)
+        }
+    }
+
+    // PRUEBA 7: POST desde el ViewModel agrega el aviso creado a la lista
+    "7. PostViewModel enviarPost() debe agregar el aviso creado y marcar envío exitoso" {
+        val nuevo = Post(userId = 1, title = "Corte parcial", body = "Ruta 160 km 12")
+        val creado = nuevo.copy(id = 101)
+        val mockRepo = mockk<PostRepository>()
+        coEvery { mockRepo.crearPost(nuevo) } returns creado
+
+        val viewModel = PostViewModel(repository = mockRepo)
+
+        runTest(testDispatcher) {
+            viewModel.enviarPost(nuevo)
+            advanceUntilIdle()
+
+            viewModel.postList.value shouldContainExactly listOf(creado)
+            viewModel.envioExitoso.value shouldBe true
+            viewModel.errorMensaje.value shouldBe null
+        }
+    }
+
+    // PRUEBA 8: POST desde el ViewModel maneja el error de red
+    "8. PostViewModel enviarPost() debe capturar el error y marcar envío fallido" {
+        val nuevo = Post(userId = 1, title = "Aviso", body = "Detalle")
+        val mockRepo = mockk<PostRepository>()
+        coEvery { mockRepo.crearPost(nuevo) } throws RuntimeException("Sin conexión a internet")
+
+        val viewModel = PostViewModel(repository = mockRepo)
+
+        runTest(testDispatcher) {
+            viewModel.enviarPost(nuevo)
+            advanceUntilIdle()
+
+            viewModel.postList.value shouldBe emptyList()
+            viewModel.envioExitoso.value shouldBe false
+            viewModel.errorMensaje.value shouldContain "Sin conexión a internet"
+        }
     }
 })

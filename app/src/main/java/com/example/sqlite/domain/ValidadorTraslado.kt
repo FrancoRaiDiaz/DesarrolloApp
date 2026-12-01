@@ -12,5 +12,5 @@ object ValidadorTraslado {
         return kmFinal - kmInicio
     }
 
-    fun calcularTotalPeajes(montos: List<Int>): Int = montos.filter { it > 0 }.sum()
+    fun calcularTotalPeajes(montos: List<Double>): Double = montos.filter { it > 0 }.sum()
 }

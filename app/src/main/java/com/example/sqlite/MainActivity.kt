@@ -4,6 +4,7 @@ package com.example.sqlite
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,10 +18,11 @@ import com.example.sqlite.ui.screen.PantallaInicioTraslado
 import com.example.sqlite.ui.screen.PantallaPrincipal
 import com.example.sqlite.ui.screen.PantallaTrasladoEnCurso
 import com.example.sqlite.ui.viewmodel.PostViewModel
+import com.example.sqlite.ui.viewmodel.PostViewModelFactory
 import com.example.sqlite.ui.viewmodel.TrasladoViewModel
 import com.example.sqlite.ui.viewmodel.TrasladoViewModelFactory
-import com.teqmed.teqruta.datos.local.entidad.TrasladoEntity
-import com.teqmed.teqruta.datos.repositorio.RepositorioTrasladoImpl
+import com.example.sqlite.data.local.entity.TrasladoEntity
+import com.example.sqlite.data.repositorio.RepositorioTrasladoImpl
 
 
 class MainActivity : ComponentActivity() {
@@ -36,7 +38,10 @@ class MainActivity : ComponentActivity() {
         trasladoViewModel = ViewModelProvider(this, factory)[TrasladoViewModel::class.java]
 
         setContent {
-            trasladoViewModel.cargarTraslados()
+            // Se carga una sola vez, no en cada recomposición
+            LaunchedEffect(Unit) {
+                trasladoViewModel.cargarTraslados()
+            }
 
             var pantallaActual by remember { mutableStateOf("principal") }
             var trasladoSeleccionado by remember { mutableStateOf<TrasladoEntity?>(null) }
@@ -82,7 +87,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 "avisos" -> {
-                    val postViewModel: PostViewModel = viewModel()
+                    val postViewModel: PostViewModel = viewModel(factory = PostViewModelFactory())
                     PantallaAvisosApi(
                         viewModel = postViewModel,
                         onVolver = { pantallaActual = "principal" }
