@@ -23,6 +23,8 @@ import com.example.sqlite.ui.viewmodel.TrasladoViewModel
 import com.example.sqlite.ui.viewmodel.TrasladoViewModelFactory
 import com.example.sqlite.data.local.entity.TrasladoEntity
 import com.example.sqlite.data.repositorio.RepositorioTrasladoImpl
+import com.example.sqlite.data.repositorio.TrasladoRemotoRepository
+import com.example.sqlite.ui.screen.PantallaTrasladosServidor
 
 
 class MainActivity : ComponentActivity() {
@@ -34,7 +36,7 @@ class MainActivity : ComponentActivity() {
 
         val db = BaseDatosApp.obtenerInstancia(applicationContext)
         val repositorio = RepositorioTrasladoImpl(db.trasladoDao(), db.peajeDaoo())
-        val factory = TrasladoViewModelFactory(repositorio)
+        val factory = TrasladoViewModelFactory(repositorio, TrasladoRemotoRepository())
         trasladoViewModel = ViewModelProvider(this, factory)[TrasladoViewModel::class.java]
 
         setContent {
@@ -90,7 +92,14 @@ class MainActivity : ComponentActivity() {
                     val postViewModel: PostViewModel = viewModel(factory = PostViewModelFactory())
                     PantallaAvisosApi(
                         viewModel = postViewModel,
-                        onVolver = { pantallaActual = "principal" }
+                        onVolver = { pantallaActual = "principal" },
+                        onVerServidor = { pantallaActual = "servidor" }
+                    )
+                }
+                "servidor" -> {
+                    PantallaTrasladosServidor(
+                        viewModel = trasladoViewModel,
+                        onVolver = { pantallaActual = "avisos" }
                     )
                 }
             }

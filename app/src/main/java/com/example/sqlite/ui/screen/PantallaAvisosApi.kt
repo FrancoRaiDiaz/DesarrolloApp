@@ -14,7 +14,8 @@ import com.example.sqlite.ui.viewmodel.PostViewModel
 @Composable
 fun PantallaAvisosApi(
     viewModel: PostViewModel,
-    onVolver: () -> Unit
+    onVolver: () -> Unit,
+    onVerServidor: () -> Unit = {}
 ) {
     val posts by viewModel.postList.collectAsState()
     val error by viewModel.errorMensaje.collectAsState()
@@ -51,6 +52,14 @@ fun PantallaAvisosApi(
                 .padding(innerPadding)
                 .padding(16.dp)
         ) {
+            OutlinedButton(
+                onClick = onVerServidor,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Ver traslados guardados en el servidor")
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+
             // Formulario para crear un aviso (POST)
             OutlinedTextField(
                 value = titulo,
